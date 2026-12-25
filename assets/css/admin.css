@@ -1,0 +1,442 @@
+/**
+ * Unclaimed Parcel Guard — admin UI.
+ * Scoped to .stupg-wrap so nothing leaks into the rest of wp-admin.
+ * Colors follow the WP admin palette / theme color where possible.
+ */
+
+.stupg-wrap {
+	--stupg-border: #dcdcde;
+	--stupg-surface: #fff;
+	--stupg-text: #1d2327;
+	--stupg-muted: #50575e;
+	--stupg-accent: var(--wp-admin-theme-color, #2271b1);
+	max-width: 1100px;
+}
+
+/* ---------- Header ---------- */
+.stupg-header {
+	background: var(--stupg-surface);
+	border: 1px solid var(--stupg-border);
+	border-radius: 12px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+	padding: 20px 24px;
+	margin: 12px 0 16px;
+}
+
+.stupg-header h1 {
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.3;
+	margin: 0;
+	padding: 0;
+	color: var(--stupg-text);
+}
+
+.stupg-subtitle {
+	margin: 6px 0 0;
+	font-size: 13.5px;
+	color: var(--stupg-muted);
+}
+
+.stupg-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+	gap: 12px;
+	margin-top: 18px;
+}
+
+.stupg-stat {
+	border: 1px solid var(--stupg-border);
+	border-radius: 10px;
+	padding: 14px 16px;
+	background: #fbfbfc;
+}
+
+.stupg-stat-value {
+	display: block;
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.15;
+	color: var(--stupg-text);
+}
+
+.stupg-stat-label {
+	display: block;
+	margin-top: 2px;
+	font-size: 12.5px;
+	color: var(--stupg-muted);
+}
+
+.stupg-stat--alert {
+	border-color: #f0c6c6;
+	background: #fdf4f4;
+}
+
+.stupg-stat--alert .stupg-stat-value {
+	color: #a50e0e;
+}
+
+.stupg-stat--warn {
+	border-color: #ecd9a8;
+	background: #fdfaf0;
+}
+
+.stupg-stat--warn .stupg-stat-value {
+	color: #7a4d00;
+}
+
+/* ---------- Tabs ---------- */
+.stupg-wrap .nav-tab-wrapper {
+	border-bottom: 1px solid var(--stupg-border);
+	margin-bottom: 16px;
+}
+
+.stupg-wrap .nav-tab {
+	border: 1px solid transparent;
+	border-bottom: none;
+	border-radius: 8px 8px 0 0;
+	background: transparent;
+	margin-left: 0;
+	margin-right: 4px;
+	padding: 8px 16px;
+	font-size: 14px;
+}
+
+.stupg-wrap .nav-tab:hover {
+	background: #f0f0f1;
+	color: var(--stupg-text);
+}
+
+.stupg-wrap .nav-tab-active,
+.stupg-wrap .nav-tab-active:hover {
+	background: var(--stupg-surface);
+	border-color: var(--stupg-border);
+	color: var(--stupg-accent);
+	box-shadow: inset 0 -2px 0 var(--stupg-accent);
+}
+
+/* ---------- Cards ---------- */
+.stupg-card {
+	background: var(--stupg-surface);
+	border: 1px solid var(--stupg-border);
+	border-radius: 12px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+	padding: 20px 24px;
+	margin-bottom: 16px;
+}
+
+.stupg-card > h2 {
+	font-size: 15px;
+	font-weight: 600;
+	margin: 0 0 4px;
+	color: var(--stupg-text);
+}
+
+.stupg-card-intro {
+	margin: 0 0 8px;
+	color: var(--stupg-muted);
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.stupg-card .form-table {
+	margin-top: 4px;
+}
+
+.stupg-card .form-table th {
+	padding: 16px 10px 16px 0;
+	font-weight: 600;
+}
+
+.stupg-card .form-table td {
+	padding: 12px 10px;
+}
+
+.stupg-card select,
+.stupg-card input[type="text"],
+.stupg-card input[type="number"],
+.stupg-card textarea {
+	border-radius: 6px;
+	border-color: #c3c4c7;
+}
+
+.stupg-card select:focus,
+.stupg-card input[type="text"]:focus,
+.stupg-card input[type="number"]:focus,
+.stupg-card textarea:focus {
+	border-color: var(--stupg-accent);
+	box-shadow: 0 0 0 1px var(--stupg-accent);
+}
+
+.stupg-wrap .button {
+	border-radius: 6px;
+}
+
+.stupg-actions {
+	margin: 4px 0 20px;
+}
+
+.stupg-actions .button-primary {
+	padding: 4px 20px;
+	font-size: 14px;
+}
+
+/* ---------- Table ---------- */
+.stupg-table-wrap {
+	overflow-x: auto;
+	margin: 0 -24px -20px;
+	padding: 0 24px 20px;
+}
+
+.stupg-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13.5px;
+}
+
+.stupg-table th {
+	text-align: left;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--stupg-muted);
+	padding: 10px 12px;
+	border-bottom: 1px solid var(--stupg-border);
+	white-space: nowrap;
+}
+
+.stupg-table td {
+	padding: 13px 12px;
+	border-bottom: 1px solid #f0f0f1;
+	vertical-align: middle;
+	color: var(--stupg-text);
+}
+
+.stupg-table tbody tr:hover {
+	background: #f6f7f7;
+}
+
+.stupg-table tbody tr.stupg-row-overdue {
+	background: #fdf2f2;
+}
+
+.stupg-table tbody tr.stupg-row-overdue:hover {
+	background: #fbeaea;
+}
+
+.stupg-order-link {
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.stupg-customer-name {
+	font-weight: 500;
+}
+
+.stupg-muted {
+	display: block;
+	font-size: 12px;
+	color: var(--stupg-muted);
+	margin-top: 2px;
+}
+
+.stupg-days {
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.stupg-table-note {
+	margin: 14px 0 0;
+}
+
+/* ---------- Badges ---------- */
+.stupg-badge {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.7;
+	white-space: nowrap;
+}
+
+.stupg-badge--waiting {
+	background: #e8f0fe;
+	color: #174ea6;
+}
+
+.stupg-badge--overdue {
+	background: #fce8e6;
+	color: #a50e0e;
+}
+
+.stupg-badge--returned {
+	background: #f0f0f1;
+	color: #3c434a;
+}
+
+.stupg-badge--repeat {
+	background: #fef7e0;
+	color: #7a4d00;
+	margin-left: 6px;
+}
+
+/* ---------- Empty state ---------- */
+.stupg-empty {
+	text-align: center;
+	padding: 44px 24px 40px;
+}
+
+.stupg-empty .dashicons {
+	font-size: 44px;
+	width: 44px;
+	height: 44px;
+	color: #00a32a;
+}
+
+.stupg-empty h2 {
+	font-size: 16px;
+	margin: 12px 0 4px;
+}
+
+.stupg-empty p {
+	margin: 0;
+	color: var(--stupg-muted);
+}
+
+/* ---------- Notices inside cards ---------- */
+.stupg-wrap .notice {
+	border-radius: 8px;
+	margin: 0 0 16px;
+}
+
+/* ---------- Responsive ---------- */
+@media screen and (max-width: 782px) {
+	.stupg-header,
+	.stupg-card {
+		padding: 16px;
+	}
+
+	.stupg-table-wrap {
+		margin: 0 -16px -16px;
+		padding: 0 16px 16px;
+	}
+
+	.stupg-card .form-table th {
+		padding-bottom: 4px;
+	}
+
+	.stupg-card .form-table td {
+		padding-top: 4px;
+	}
+
+	.stupg-stat-value {
+		font-size: 24px;
+	}
+}
+
+/* ---------- Version + customer links ---------- */
+.stupg-version {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--stupg-muted);
+	background: #f0f0f1;
+	border-radius: 999px;
+	padding: 2px 10px;
+	vertical-align: 3px;
+	margin-left: 6px;
+}
+
+.stupg-customer-link {
+	text-decoration: none;
+}
+
+.stupg-customer-link:hover {
+	text-decoration: underline;
+}
+
+.stupg-badge--member {
+	background: #e6f4ea;
+	color: #137333;
+	margin-left: 6px;
+}
+
+.stupg-badge--guest {
+	background: #f0f0f1;
+	color: #50575e;
+	margin-left: 6px;
+}
+
+.stupg-badge--current {
+	background: #e8f0fe;
+	color: #174ea6;
+	margin-left: 8px;
+	vertical-align: 2px;
+}
+
+.stupg-badge--planned {
+	background: #fef7e0;
+	color: #7a4d00;
+	margin-left: 6px;
+}
+
+.stupg-footer-version {
+	margin: 0 0 16px;
+}
+
+/* ---------- Changelog ---------- */
+.stupg-release {
+	padding: 14px 0 4px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.stupg-release:first-of-type {
+	border-top: none;
+	padding-top: 8px;
+}
+
+.stupg-release h3 {
+	font-size: 15px;
+	font-weight: 600;
+	margin: 0 0 8px;
+	color: var(--stupg-text);
+}
+
+.stupg-release-date {
+	font-size: 12.5px;
+	font-weight: 400;
+	color: var(--stupg-muted);
+	margin-left: 8px;
+}
+
+.stupg-changelog-list {
+	margin: 0 0 10px 18px;
+	list-style: disc;
+	color: var(--stupg-text);
+	font-size: 13.5px;
+	line-height: 1.65;
+}
+
+.stupg-card--upcoming {
+	border-style: dashed;
+}
+
+.stupg-upcoming-list {
+	margin: 8px 0 4px;
+}
+
+.stupg-upcoming-list li {
+	padding: 10px 0;
+	border-top: 1px solid #f0f0f1;
+}
+
+.stupg-upcoming-list li:first-child {
+	border-top: none;
+}
+
+.stupg-upcoming-title {
+	font-weight: 600;
+	font-size: 13.5px;
+	color: var(--stupg-text);
+}
